@@ -184,3 +184,8 @@ figure .lawrow{padding:6px 10px 8px}
 .bsubmit:disabled{opacity:.5}.bcancel{margin-left:12px;color:#678;font-size:14px}
 .bmine{display:flex;gap:14px;padding:0 0 12px;font-size:13px}.bmine a,.bmine button{color:#678;background:none;border:0;padding:0;text-decoration:underline;font:inherit}.bmine button{color:#b3261e}
 .bfile{display:block;margin-top:8px;padding:9px 10px;background:#fff;border:1px solid #b9d3ee;border-radius:8px;color:var(--pri);font-weight:700;font-size:13px;text-decoration:none;word-break:break-all}
+
+.bsort{display:flex;gap:6px;margin:2px 0 6px}.bsort button{border:0;background:none;color:#7b8798;font-size:13px;padding:4px 2px;margin-right:8px}.bsort button.on{color:var(--pri);font-weight:700;text-decoration:underline}
+.bact{display:flex;gap:10px;align-items:center;padding:0 0 10px}
+.blike{border:1px solid #cfd8e3;background:#fff;border-radius:16px;padding:7px 14px;font-size:13px;color:#456}.blike.on{background:#e8f1fb;border-color:var(--pri);color:var(--pri);font-weight:700}
+.badm{margin-left:auto;font-size:12px;color:#8a95a5;text-decoration:none}
