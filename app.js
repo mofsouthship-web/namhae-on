@@ -73,7 +73,7 @@ function searchView() {
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
   const hits = Object.values(MAP).filter((n) => {
     if (!isLeaf(n) && n.type !== 'inspection') return terms.every((t) => (n.title + ' ' + (n.desc || '')).toLowerCase().includes(t));
-    const hay = (n.title + ' ' + (n.desc || '') + ' ' + (n.intro || '') + ' ' + (n.body || '') + ' ' + JSON.stringify(n.checks || '')).toLowerCase();
+    const hay = (n.title + ' ' + (n.desc || '') + ' ' + (n.intro || '') + ' ' + (n.body || '') + ' ' + JSON.stringify(n.checks || '') + JSON.stringify(n.ban || '') + JSON.stringify(n.size || '')).toLowerCase();
     return terms.every((t) => hay.includes(t));
   });
   if (!hits.length) return '<div class="empty">검색 결과가 없습니다.</div>';
@@ -169,7 +169,7 @@ function viewInspection(f) {
       ${f.intro ? `<p>${esc(f.intro)}</p>` : ''}
       ${roles ? `<ul class="roles">${roles}</ul>` : ''}
     </article>
-    ${imgs ? `<h3 class="sec">어선형태 및 조업모식도</h3>${imgs}` : ''}
+    ${imgs ? `<h3 class="sec">${esc(f.imagesTitle || "어선형태 및 조업모식도")}</h3>${imgs}` : ''}
     <h3 class="sec">승선조사 확인사항</h3>
     ${checks}
     ${(f.maps || []).length ? `<h3 class="sec">조업구역·금지구역도 (법령 별표)</h3>${f.maps.map((m) => `<div class="mapref"><div class="mcap">${esc(m.caption)}</div>${m.law ? lawLink(m.law, 'lawchip') : ''}</div>`).join('')}` : ''}`;
@@ -206,6 +206,7 @@ function route() {
   if (!n) { viewHome(); scrollTo(0, 0); return; }
   if (!isLeaf(n)) viewList(n);
   else if (n.type === 'inspection') viewInspection(n);
+  else if (n.type === 'season' && window.viewSeason) viewSeason(n);
   else if (n.type === 'doc' && !n.soon) viewDoc(n);
   else viewList({ ...n, children: [], desc: '준비중입니다.' });
 }
@@ -244,6 +245,9 @@ function parseLaw(line) {
 }
 function lawLink(text, cls) {
   return String(text).split('\n').filter((x) => x.trim()).map((l) => {
+    const sx = l.trim().match(/^(.+?)\s*\[(.+)\]$/);   // 규정명 [항목] → 앱 저장 원문
+    if (sx && DATA.lawTexts && DATA.lawTexts[sx[1] + '|' + sx[2]])
+      return `<div class="lawrow"><button class="${cls} saved" data-lawkey="${esc(sx[1] + '|' + sx[2])}" data-hang="" data-line="${esc(sx[1])}">${esc(sx[1] + ' ' + sx[2])} <span>원문 보기</span></button></div>`;
     const P = parseLaw(l);
     if (/고시/.test(l) && !P.items.length) return `<div class="lawrow"><span class="${cls}">${esc(l.trim())}</span></div>`;
     if (!P.items.length) { const u = lawUrl(P.name); return u ? `<div class="lawrow"><a class="${cls}" href="${u}" target="_blank" rel="noopener" data-law>${esc(l.trim())} <span>↗</span></a></div>` : `<div class="lawrow"><span class="${cls}">${esc(l.trim())}</span></div>`; }
@@ -270,13 +274,14 @@ function openSheet(btn) {
     return `<p class="${isHang ? 'hang' : 'ho'} ${on ? 'hl' : ''}">${esc(ln)}</p>`;
   }).join('');
   const meta = (DATA.lawMeta || {})[name] || '';
-  const url = lawUrl(btn.dataset.line);
+  const local = (DATA.lawLocal || {})[name];
+  const url = local ? '' : lawUrl(btn.dataset.line);
   const o = document.createElement('div');
   o.className = 'sheetbg';
-  o.innerHTML = `<div class="sheet"><div class="shead"><b>${esc(name)} ${esc(jo)}(${esc(t.title)})</b><button class="sx">✕</button></div>
-    <div class="smeta">${esc(meta)} 기준 · 앱에 저장된 내용</div>
+  o.innerHTML = `<div class="sheet"><div class="shead"><b>${esc(name)} ${esc(jo)}${/^\d+\./.test(jo) || jo === t.title ? '' : '(' + esc(t.title) + ')'}${/^\d+\./.test(jo) ? '' : ''}</b><button class="sx">✕</button></div>
+    <div class="smeta">${local ? esc(meta) : esc(meta) + ' 기준'} · 앱에 저장된 내용</div>
     <div class="sbody">${body}</div>
-    <a class="sorig" href="${url}" target="_blank" rel="noopener" data-law>법령정보센터 원문 열기 ↗</a></div>`;
+    ${url ? `<a class="sorig" href="${url}" target="_blank" rel="noopener" data-law>법령정보센터 원문 열기 ↗</a>` : ''}</div>`;
   o.addEventListener('click', (e) => { if (e.target === o || e.target.closest('.sx')) o.remove(); });
   document.body.appendChild(o);
   const h = o.querySelector('.hl'); if (h) h.scrollIntoView({ block: 'center' });

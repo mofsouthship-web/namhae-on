@@ -49,7 +49,7 @@
       <div class="bchips">${['전체'].concat(CATS).map((c) => `<button class="bchip${c === filter ? ' on' : ''}" data-b="f" data-v="${c}">${c}</button>`).join('')}</div>
       ${q.length ? `<div class="bpend">전송 대기 ${q.length}건 — 연결되면 자동 전송됩니다.</div>` : ''}
       ${state.err ? `<div class="bpend">${esc(state.err)}</div>` : ''}
-      ${state.loading && !state.items ? '<div class="empty">불러오는 중…</div>' : ''}
+      ${state.loading && !state.items ? '<div class="ux-skel"></div><div class="ux-skel"></div><div class="ux-skel"></div>' : ''}
       ${items.map((x) => `
         <details class="bitem">
           <summary><span class="bst s-${esc(x.status)}">${esc(x.status)}</span><b>${esc(x.title)}</b>

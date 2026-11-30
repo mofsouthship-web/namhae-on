@@ -189,3 +189,74 @@ figure .lawrow{padding:6px 10px 8px}
 .bact{display:flex;gap:10px;align-items:center;padding:0 0 10px}
 .blike{border:1px solid #cfd8e3;background:#fff;border-radius:16px;padding:7px 14px;font-size:13px;color:#456}.blike.on{background:#e8f1fb;border-color:var(--pri);color:var(--pri);font-weight:700}
 .badm{margin-left:auto;font-size:12px;color:#8a95a5;text-decoration:none}
+
+/* 금어기·금지체장 */
+.sver{font-size:12px;color:#7b8798;margin:4px 0 0}
+.stabs{display:flex;margin:10px 12px 6px;background:#e8edf3;border-radius:12px;padding:4px}
+.stabs button{flex:1;border:0;background:none;padding:10px 4px;border-radius:9px;font-weight:700;font-size:14px;color:#567}
+.stabs button.on{background:#fff;color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#sbody{padding:0 12px 20px}
+.mchips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.mchips button{border:1px solid #cfd8e3;background:#fff;border-radius:10px;padding:9px 0;font-size:13.5px;color:#456;font-weight:600}
+.mchips button.tm{border-color:var(--pri)}
+.mchips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.mchips button.all{grid-column:span 6;padding:7px 0;font-size:13px}
+.shead2{font-size:15px;margin:10px 2px 2px;color:#234}
+.sgrp{font-size:14px;color:var(--pri);margin:16px 2px 6px;padding-bottom:5px;border-bottom:2px solid var(--pri)}
+.sgrp small{color:#8a95a5;font-weight:400}
+.srow{background:#fff;border:1px solid #e1e7ef;border-radius:12px;padding:11px 12px;margin:7px 0}
+.sline{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sline b{font-size:15.5px;flex:none}.sper{font-size:14px;font-weight:700;color:#b3261e;text-align:right}
+.stags:empty{display:none}.stags{margin-top:5px}
+.tg{font-style:normal;font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px;margin-right:4px;display:inline-block}
+.tg.ntc{background:#fff1cc;color:#8a5a00}.tg.area{background:#e3eefc;color:#1b4f91}.tg.now{background:#fde3e1;color:#b3261e}
+.mbar{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:8px}
+.mbar i{font-style:normal;font-size:9.5px;text-align:center;color:#a8b2bf;background:#f1f4f8;border-radius:3px;padding:2px 0}
+.mbar i.on{background:#e45a4f;color:#fff}.mbar i.alt{background:#f6c3be;color:#7a1f18}.mbar i.cur{outline:2px solid #234;outline-offset:-1px}
+.snote2{display:block;font-size:12.5px;color:#5b6676;line-height:1.5;margin-top:6px}
+.spair{display:block;margin-top:7px;font-size:12.5px;background:#eef3f9;border-radius:7px;padding:6px 8px;color:#234;line-height:1.5;text-align:left}
+.slegend{font-size:11.5px;color:#7b8798;margin:14px 2px;line-height:1.8}
+.slegend i{display:inline-block;width:12px;height:10px;border-radius:2px;background:#e45a4f;vertical-align:-1px;margin:0 3px 0 0}.slegend i.alt{background:#f6c3be;margin-left:6px}
+.sq{display:block;width:100%;box-sizing:border-box;margin:10px 0 2px;padding:12px;border:1px solid #cfd8e3;border-radius:12px;font:inherit;font-size:15px}
+.stbl{background:#fff;border:1px solid #e1e7ef;border-radius:12px;overflow:hidden}
+.szrow{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%;border:0;border-bottom:1px solid #eef1f5;background:#fff;padding:11px 12px;font:inherit;text-align:left}
+.szrow:last-child{border-bottom:0}.szrow.open{background:#f7fafd}
+.szn{font-weight:700;font-size:15px;color:#123}.szv{font-weight:700;color:#b3261e;font-size:14.5px}
+.szrow .snote2,.szrow .spair{flex-basis:100%}
+
+/* ===== 앱 느낌: 전환·터치·시트·토스트 ===== */
+@keyframes uxFwd{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes uxBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes uxFade{from{opacity:0}to{opacity:1}}
+@keyframes uxRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes uxUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes uxPop{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes uxZoom{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes uxShine{0%{background-position:-200px 0}100%{background-position:calc(200px + 100%) 0}}
+#app.ux-fwd{animation:uxFwd .22s cubic-bezier(.2,.8,.2,1)}
+#app.ux-back{animation:uxBack .22s cubic-bezier(.2,.8,.2,1)}
+#app.ux-fade{animation:uxFade .18s ease-out}
+.ux-rise{animation:uxRise .28s cubic-bezier(.2,.8,.2,1) both}
+a.ncard,a.fcard,a.bigcard,.szrow,.bwrite,.bsubmit,.blike,.mchips button,.stabs button,.lawchip,.star,.reportbtn{transition:transform .12s,background-color .15s;-webkit-tap-highlight-color:transparent}
+a.ncard:active,a.fcard:active,a.bigcard:active,.reportbtn:active{transform:scale(.97);background:#f3f7fc}
+.szrow:active,.bwrite:active,.bsubmit:active,.blike:active,.mchips button:active,.stabs button:active,.star:active,.lawchip:active{transform:scale(.95)}
+#tabbar{position:fixed}
+#tabbar a.on svg{animation:uxPop .32s ease-out}
+.ux-ind{position:absolute;top:0;left:0;height:3px;border-radius:0 0 3px 3px;background:var(--pri);transition:transform .28s cubic-bezier(.2,.8,.2,1),width .28s}
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header h1{flex:1;min-width:0}
+header .status{flex-basis:100%}
+.ux-backbtn{display:none;width:38px;height:38px;margin:-4px 0 -4px -8px;border:0;border-radius:50%;background:none;color:#fff;font-size:34px;line-height:30px;padding:0 0 4px;cursor:pointer}
+.ux-backbtn:active{background:rgba(255,255,255,.18)}
+header.ux-hasback .ux-backbtn{display:block}
+.sheetbg{animation:uxFade .2s ease-out}
+.sheet{animation:uxUp .26s cubic-bezier(.2,.8,.2,1);transition:transform .22s cubic-bezier(.2,.8,.2,1);position:relative}
+.sheet::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#d3dae3}
+.sheetbg.ux-out{animation:uxFade .2s ease-in reverse forwards}
+.sheetbg.ux-out .sheet{transform:translateY(100%)}
+.lb{animation:uxFade .18s ease-out}.lb .lbin img{animation:uxZoom .22s ease-out}
+.ux-toasts{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.ux-toast{max-width:86%;background:rgba(25,35,50,.94);color:#fff;font-size:14px;line-height:1.45;padding:11px 16px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.2);animation:uxRise .24s ease-out;transition:opacity .3s,transform .3s}
+.ux-toast.ux-gone{opacity:0;transform:translateY(8px)}
+.ux-skel{height:68px;margin:8px 0;border-radius:12px;background:#e9eef4 linear-gradient(90deg,#e9eef4 0,#f6f8fb 40px,#e9eef4 80px) no-repeat;background-size:200px 100%;animation:uxShine 1.1s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
